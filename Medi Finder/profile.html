@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5fbfa">
+  <meta name="description" content="Manage your Medi Finder profile, recent searches, and saved medicines.">
+  <title>My profile — Medi Finder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="js/main.js"></script>
+  <script defer src="js/profile.js"></script>
+</head>
+<body>
+  <header class="site-header"><nav class="nav-shell container" aria-label="Main navigation">
+    <a class="brand" href="index.html" aria-label="Medi Finder home"><img src="images/logo.svg" alt="" width="38" height="38"><span>Medi<span class="brand-accent">Finder</span></span></a>
+    <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-nav"><span></span><span></span><span></span></button>
+    <div class="nav-links" id="primary-nav"><a class="nav-link" href="index.html">Home</a><a class="nav-link" href="medicines.html">Medicines</a><a class="nav-link" href="login.html">Login</a><a class="nav-link" href="signup.html">Sign up</a><a class="nav-profile active" href="profile.html"><span class="profile-dot" aria-hidden="true">↗</span> My profile</a></div>
+  </nav></header>
+  <main class="page-main profile-page">
+    <section class="page-banner profile-banner"><div class="container page-banner-content"><div><p class="eyebrow eyebrow-dark">Your Medi Finder</p><h1>A little space <span>just for you.</span></h1><p>Keep your profile details, recent searches, and saved listings together.</p></div><div class="banner-mark" aria-hidden="true"><span>✦</span><i></i><b></b></div></div></section>
+    <section class="container profile-content">
+      <div class="profile-welcome"><div class="avatar avatar-large" id="profile-avatar">MF</div><div><p class="eyebrow eyebrow-dark">My profile</p><h2 id="welcome-name">Welcome</h2><p id="profile-subtitle">Your personal Medi Finder space</p></div><button class="button button-outline logout-button" id="logout-button" type="button">Log out <span aria-hidden="true">↗</span></button></div>
+      <div class="profile-grid">
+        <section class="profile-card details-card">
+          <div class="profile-card-heading"><div><p class="eyebrow eyebrow-dark">Personal details</p><h3>Your information</h3></div><button class="text-link-button" id="edit-profile" type="button">Edit details <span aria-hidden="true">↗</span></button></div>
+          <div class="form-message" id="profile-message" role="status" aria-live="polite"></div>
+          <form id="profile-form">
+            <div class="form-row"><div><label class="form-label" for="profile-name">Full name</label><input class="form-control profile-input" id="profile-name" name="name" type="text" autocomplete="name" disabled required></div><div><label class="form-label" for="profile-email">Email address</label><input class="form-control profile-input" id="profile-email" name="email" type="email" autocomplete="email" disabled required></div></div>
+            <div class="form-row"><div><label class="form-label" for="profile-phone">Phone number</label><input class="form-control profile-input" id="profile-phone" name="phone" type="tel" autocomplete="tel" disabled required></div><div><label class="form-label" for="profile-pin">PIN code</label><input class="form-control profile-input" id="profile-pin" name="pin" type="text" inputmode="numeric" maxlength="6" autocomplete="postal-code" disabled required></div></div>
+            <div class="profile-save-actions" id="profile-save-actions" hidden><button class="button button-primary" type="submit">Save changes</button><button class="button button-quiet" id="cancel-edit" type="button">Cancel</button></div>
+          </form>
+          <div class="profile-guest" id="profile-guest" hidden><p>Log in or create an account to save your profile details here.</p><a href="login.html" class="button button-primary">Log in <span aria-hidden="true">→</span></a><a href="signup.html" class="button button-quiet">Create an account</a></div>
+        </section>
+        <aside class="profile-side-card"><span class="side-card-icon">✦</span><p class="eyebrow">A helpful reminder</p><h3>Always double-check.</h3><p>Stock and prices are submitted by pharmacies and can change. Please call to confirm current availability.</p><a href="medicines.html" class="side-card-link">Search medicines <span aria-hidden="true">→</span></a></aside>
+      </div>
+      <div class="profile-lists">
+        <section class="profile-card list-card"><div class="profile-card-heading"><div><p class="eyebrow eyebrow-dark">Pick up where you left off</p><h3>Recent searches</h3></div><span class="list-count" id="recent-count">0 searches</span></div><div class="profile-list-items" id="recent-searches"></div></section>
+        <section class="profile-card list-card"><div class="profile-card-heading"><div><p class="eyebrow eyebrow-dark">Saved for later</p><h3>Favorite medicines</h3></div><span class="list-count" id="favorite-count">0 saved</span></div><div class="profile-list-items" id="favorite-medicines"></div></section>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer compact-footer"><div class="container footer-bottom"><span>© <span data-current-year></span> Medi Finder</span><span>Stock and prices are pharmacy-reported; verify with the pharmacy.</span><a href="index.html">Back to home ↑</a></div></footer>
+</body>
+</html>
