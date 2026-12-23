@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f2faf6">
+  <meta name="description" content="Browse nearby pharmacy listings and compare medicine prices with Medi Finder.">
+  <title>Find a pharmacy near you | Medi Finder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="js/main.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav-shell container landing-nav" aria-label="Main navigation">
+      <a class="brand" href="home.html" aria-label="Medi Finder home">
+        <img src="images/logo.svg" alt="" width="38" height="38">
+        <span>Medi<span class="brand-accent">Finder</span></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-nav">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="nav-links" id="primary-nav">
+        <a class="nav-link active" href="home.html">Home</a>
+        <a class="nav-link" href="medicines.html">Medicines</a>
+        <a class="button button-outline nav-login" href="login.html">Log in</a>
+        <a class="button button-primary nav-signup" href="signup.html">Sign up</a>
+        <a class="nav-profile" href="profile.html"><span class="profile-dot" aria-hidden="true">↗</span> My profile</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-glow hero-glow-one"></div>
+      <div class="hero-glow hero-glow-two"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-pulse"></span> Find a pharmacy near you</div>
+          <h1>Find a pharmacy<br><span>near you.</span></h1>
+          <p class="hero-description">See nearby pharmacy listings, compare prices, and call ahead before you make the trip.</p>
+          <a class="button button-primary" href="medicines.html">Browse medicines <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="hero-visual">
+          <img class="hero-pharmacy-image" src="images/pharmacy/hero-pharmacy.svg" alt="Colorful illustration of a neighborhood pharmacy">
+          <div class="floating-tag tag-near"><span class="tag-check">✓</span><span><b>Nearby pharmacies</b><small>Browse local listings</small></span></div>
+          <div class="floating-tag tag-price"><span class="price-spark">✦</span><span><b>Compare prices</b><small>See local listings</small></span></div>
+          <div class="visual-caption"><span class="caption-line"></span> Local pharmacies, close to home</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="category-section section-pad">
+      <div class="container">
+        <div class="section-heading heading-inline">
+          <div><p class="eyebrow eyebrow-dark">Browse categories</p><h2>What are you <span>looking for?</span></h2></div>
+          <a class="text-link" href="medicines.html">Explore all medicines <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="category-grid">
+          <a class="category-card" href="medicines.html?medicine=Paracetamol"><span class="category-icon icon-pain">✳</span><span><b>Pain relief</b><small>For aches and fever</small></span><span class="category-arrow">↗</span></a>
+          <a class="category-card" href="medicines.html?medicine=Cetirizine"><span class="category-icon icon-allergy">✿</span><span><b>Allergy care</b><small>Seasonal allergy relief</small></span><span class="category-arrow">↗</span></a>
+          <a class="category-card" href="medicines.html?medicine=Vitamin+C"><span class="category-icon icon-vitamins">◉</span><span><b>Vitamins</b><small>Daily supplements</small></span><span class="category-arrow">↗</span></a>
+          <a class="category-card" href="medicines.html?medicine=ORS"><span class="category-icon icon-wellness">⌁</span><span><b>Rehydration</b><small>ORS and electrolytes</small></span><span class="category-arrow">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="how-section section-pad">
+      <div class="container">
+        <div class="section-heading centered-heading">
+          <p class="eyebrow eyebrow-dark">How it works</p>
+          <h2>Find a listing in <span>three steps.</span></h2>
+          <p>Choose a medicine, enter your PIN code, and compare nearby pharmacies.</p>
+        </div>
+        <div class="steps-grid">
+          <article class="step-card"><div class="step-top"><span class="step-number">01</span><span class="step-icon">⌕</span></div><h3>Search by medicine</h3><p>Enter the name of the medicine you need.</p></article>
+          <article class="step-card"><div class="step-top"><span class="step-number">02</span><span class="step-icon">⌖</span></div><h3>Enter your PIN code</h3><p>We’ll show listings around your area.</p></article>
+          <article class="step-card"><div class="step-top"><span class="step-number">03</span><span class="step-icon">↗</span></div><h3>Compare and call</h3><p>Check listed prices, then call the pharmacy before you go.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="featured-section section-pad">
+      <div class="container">
+        <div class="section-heading heading-inline">
+          <div><p class="eyebrow eyebrow-dark">Pharmacies in your area</p><h2>Find a local <span>pharmacy.</span></h2></div>
+          <a class="text-link" href="medicines.html">Search medicines <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="pharmacy-grid" id="featured-pharmacies">
+        <p class="muted-copy">Loading approved pharmacies…</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-section">
+      <div class="container cta-inner"><div><p class="eyebrow">Before you head out</p><h2>Check nearby pharmacy listings.</h2><p>Compare what local pharmacies list, then call to confirm availability.</p></div><a class="button button-light" href="medicines.html">Browse medicines <span aria-hidden="true">→</span></a></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-main">
+      <div class="footer-brand"><a class="brand" href="home.html"><img src="images/logo.svg" alt="" width="38" height="38"><span>Medi<span class="brand-accent">Finder</span></span></a><p>Browse nearby pharmacy listings and compare prices before you head out.</p></div>
+      <div class="footer-column"><h3>Explore</h3><a href="home.html">Home</a><a href="medicines.html">Medicines</a><a href="profile.html">My profile</a></div>
+      <div class="footer-column"><h3>Your account</h3><a href="login.html">Log in</a><a href="signup.html">Create an account</a><a href="profile.html">Saved medicines</a></div>
+      <div class="footer-column"><h3>For pharmacies</h3><a href="signup.html">Join Medi Finder</a><a href="pharmacy.html">Manage inventory</a><span>Pharmacy approval required</span></div>
+    </div>
+    <div class="container footer-bottom"><span>© <span data-current-year></span> Medi Finder</span><span>Stock and prices can change, so please check with a pharmacy before you go.</span></div>
+  </footer>
+</body>
+</html>

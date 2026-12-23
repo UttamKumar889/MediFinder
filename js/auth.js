@@ -126,7 +126,7 @@
   }
 
   function destinationFor(user) {
-    return user.role === "pharmacy" ? "pharmacy.html" : "index.html";
+    return user.role === "pharmacy" ? "pharmacy.html" : "home.html";
   }
 
   function showMessage(element, text) {

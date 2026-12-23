@@ -567,7 +567,7 @@ app.post("/api/auth/reset-password", function (req, res) {
   res.status(501).json({ error: "Password reset is not configured. Ask your site administrator to enable verified email recovery." });
 });
 
-app.get(["/", "/index.html", "/medicines.html", "/login.html", "/signup.html", "/profile.html", "/pharmacy.html", "/admin.html"], function (req, res) {
+app.get(["/", "/index.html", "/home.html", "/medicines.html", "/login.html", "/signup.html", "/profile.html", "/pharmacy.html", "/admin.html"], function (req, res) {
   const page = req.path === "/" ? "index.html" : req.path.slice(1);
   res.sendFile(path.join(root, page));
 });

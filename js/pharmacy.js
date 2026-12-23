@@ -64,7 +64,7 @@
         return;
       }
       if (result.user.role !== "pharmacy") {
-        window.location.href = result.user.role === "user" ? "index.html" : "login.html";
+        window.location.href = result.user.role === "user" ? "home.html" : "login.html";
         return;
       }
       await loadDashboard();
