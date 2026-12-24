@@ -1,14 +1,29 @@
 # Medi Finder
 
-Medi Finder has a medicine-seeker experience, a pharmacy inventory dashboard, and a small administrator review queue. The app uses Express, MongoDB, and server-side sessions.
+Medi Finder helps users search medicine listings by PIN code and gives pharmacies an inventory dashboard and administrators a review queue.
+
+## Technology stack
+
+- **Frontend:** HTML, CSS, and vanilla JavaScript; no frontend framework or build step.
+- **Backend:** Node.js 18+ and Express 5, serving the website and its REST API.
+- **Database:** MongoDB, accessed through Mongoose 8.
+- **Authentication and sessions:** bcryptjs password hashing, express-session, and MongoDB-backed sessions with connect-mongo.
+- **Security and configuration:** Helmet security headers, express-rate-limit for authentication endpoints, and dotenv for environment configuration.
+
+## Requirements
+
+- Node.js 18 or newer and npm.
+- MongoDB running locally, or a MongoDB connection URI.
 
 ## Run locally
 
-1. Make sure MongoDB is running locally (the default connection is `mongodb://127.0.0.1:27017/medi_finder`).
+1. Make sure MongoDB is running locally. The default URI is `mongodb://127.0.0.1:27017/medi_finder`.
 2. Copy `.env.example` to `.env`.
-3. Set a long, unique `SESSION_SECRET` and a private `ADMIN_EMAIL` / `ADMIN_PASSWORD` in `.env`.
+3. Set a long, unique `SESSION_SECRET` and private `ADMIN_EMAIL` and `ADMIN_PASSWORD` values in `.env`. Do not commit `.env`.
 4. Run `npm install`, then `npm start`.
 5. Open `http://127.0.0.1:3000`.
+
+For development with automatic server restarts, run `npm run dev`. Set `MONGODB_URI` in `.env` to use a different MongoDB instance.
 
 The administrator dashboard is at `/admin.html`. Use the administrator credentials from `.env` to review pharmacy applications and view registered account contact details. User passwords are hashed and are never shown in the dashboard. In MongoDB Compass, connect to `mongodb://127.0.0.1:27017` and open the `medi_finder` database; registered accounts are in `users`, stock in `inventoryitems`, and login sessions in `sessions`.
 
