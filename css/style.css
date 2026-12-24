@@ -71,13 +71,14 @@ h1, h2, h3 { font-family: var(--font-heading); }
 .button-primary:hover { background: var(--teal-dark); box-shadow: 0 10px 22px rgba(22,127,120,.25); }
 .hero-visual { position: relative; width: min(100%, 540px); min-height: 390px; justify-self: end; display: grid; place-items: center; }
 .hero-pharmacy-image { position: relative; z-index: 1; display: block; width: 100%; max-height: 470px; object-fit: contain; filter: drop-shadow(0 22px 30px rgba(30,91,75,.13)); }
-.floating-tag { position: absolute; z-index: 4; display: flex; align-items: center; gap: 10px; padding: 11px 15px; border: 1px solid rgba(229,240,236,.9); border-radius: 12px; background: rgba(255,255,255,.94); box-shadow: 0 10px 26px rgba(35,81,73,.1); animation: float 5s ease-in-out infinite; }
-.tag-near { top: 76px; left: -3px; }.tag-price { right: -2px; bottom: 77px; animation-delay: -2.5s; }
+.floating-tag { position: absolute; z-index: 4; display: flex; align-items: center; gap: 10px; padding: 11px 15px; border: 1px solid rgba(229,240,236,.9); border-radius: 12px; background: rgba(255,255,255,.94); box-shadow: 0 10px 26px rgba(35,81,73,.1); }
+.tag-near { top: 76px; left: -3px; }.tag-price { right: -2px; bottom: 77px; }
 .floating-tag b, .floating-tag small { display: block; }.floating-tag b { color: var(--navy); font-size: 10px; }.floating-tag small { margin-top: 2px; color: #8a9b99; font-size: 8px; }
 .tag-check, .price-spark { width: 28px; height: 28px; display: grid; place-items: center; border-radius: 9px; color: var(--teal); background: #e2f5ef; font-size: 13px; }.price-spark { color: #bd805c; background: #fff0e4; }
 .visual-caption { position: absolute; right: 2px; bottom: 1px; display: flex; align-items: center; gap: 8px; color: #8ca09d; font-size: 9px; }
 .caption-line { width: 21px; height: 1px; background: #8eb6ab; }
-@keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+.hero-visual .hero-pharmacy-image, .hero-visual .floating-tag { animation: none; transition: none; }
+.hero-visual .floating-tag:hover { transform: none; }
 
 .section-pad { padding-block: 58px; }
 .category-section { background: #fff; }
@@ -137,7 +138,6 @@ h1, h2, h3 { font-family: var(--font-heading); }
 .medicine-results { display: grid; gap: 10px; }.medicine-card { display: grid; grid-template-columns: 88px minmax(0,1fr) auto; gap: 12px; padding: 12px; border: 1px solid #e6eeeb; border-radius: 12px; background: white; transition: box-shadow .2s, border-color .2s; }.medicine-card:hover { border-color: #c9e2d9; box-shadow: var(--shadow-soft); }
 .medicine-image-wrap { position: relative; min-height: 108px; display: grid; place-items: center; overflow: hidden; border-radius: 9px; background: linear-gradient(145deg,#eff9f6,#f9f2e7); }.medicine-image-wrap img { width: 72px; height: 88px; object-fit: contain; }.medicine-image-wrap::after { position: absolute; right: 10px; bottom: 7px; left: 10px; height: 8px; content: ""; border-radius: 50%; background: #bfded4; opacity: .35; filter: blur(5px); }
 .medicine-info { min-width: 0; }.medicine-title-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }.medicine-info h3 { margin: 0 0 3px; color: var(--navy); font-size: 16px; letter-spacing: -.4px; }.medicine-manufacturer { margin: 0; color: #899a99; font-size: 10px; }.category-pill { display: inline-flex; margin-top: 10px; padding: 4px 8px; border-radius: 5px; color: #588579; background: #edf7f3; font-size: 9px; }.favorite-button { width: 31px; height: 31px; flex: 0 0 31px; display: grid; place-items: center; border: 1px solid #e5eeeb; border-radius: 8px; color: #879d98; background: white; font-size: 16px; transition: color .2s, background .2s, border-color .2s; }.favorite-button:hover, .favorite-button.is-favorite { color: #d67d72; border-color: #f3d9d4; background: #fff8f6; }
-.demo-listing-note { margin: 8px 0 0; color: #966c29; font-size: 9px; line-height: 1.5; }.demo-listing-note strong { color: #745321; }.demo-contact { cursor: not-allowed; }
 .pharmacy-meta { display: grid; grid-template-columns: 1.3fr 1fr; gap: 6px 12px; margin-top: 10px; padding-top: 9px; border-top: 1px solid #eff3f2; }.meta-item { min-width: 0; color: #718585; font-size: 9px; line-height: 1.45; }.meta-item strong { display: block; margin-bottom: 2px; color: #405b5b; font-size: 10px; }.availability-badge { display: inline-flex; align-items: center; gap: 5px; font-size: 9px; font-weight: 700; }.availability-badge::before { width: 6px; height: 6px; content: ""; border-radius: 50%; background: #48aa83; }.availability-badge.unavailable { color: #bd7666; }.availability-badge.unavailable::before { background: #dc8c7c; }
 .medicine-card-action { min-width: 132px; display: flex; flex-direction: column; align-items: flex-end; justify-content: space-between; text-align: right; }.price-label { margin: 0; color: #96a4a2; font-size: 9px; }.price-value { display: block; color: var(--navy); font: 800 21px var(--font-heading); letter-spacing: -.7px; }.distance-label { margin: 4px 0 0; color: #788e8c; font-size: 9px; }.contact-button { min-height: 36px; padding: 0 11px; color: var(--teal); border: 1px solid #cfe7df; background: #f5fbf9; font-size: 9px; }.contact-button:hover { background: #e9f7f2; }
 .empty-state { padding: 34px 22px; border: 1px solid var(--line); border-radius: 12px; text-align: center; background: #fbfdfc; }.empty-illustration { width: 46px; height: 46px; display: grid; place-items: center; margin: 0 auto 10px; border-radius: 14px; color: var(--teal); background: #e8f7f3; font-size: 26px; }.empty-state h3 { margin: 0 0 6px; color: var(--navy); font-size: 16px; }.empty-state p { margin: 0 auto 12px; color: #829493; font-size: 11px; }.button-outline { color: var(--teal); border-color: #bfded4; background: white; }.button-outline:hover { background: #f0faf6; }
@@ -224,3 +224,7 @@ h1, h2, h3 { font-family: var(--font-heading); }
   .welcome-panel { padding: 18px; }
   .welcome-copy h1 { font-size: 36px; }
 }
+.admin-users { margin-top: 18px; }
+.admin-users .inventory-table { min-width: 760px; }
+.admin-user-pagination { margin: 12px 0 0; }
+.admin-user-pagination .button { min-height: 34px; padding-inline: 12px; font-size: 9px; }

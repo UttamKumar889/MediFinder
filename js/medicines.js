@@ -134,19 +134,15 @@
     resultCount.textContent = items.length + (items.length === 1 ? " listing" : " listings");
     results.innerHTML = items.map(function (item) {
       var isFavorite = favorites.some(function (favorite) { return favorite.id === item.id; });
-      var availability = item.demo
-        ? (item.available ? "In stock · " + item.quantity + " demo units" : "Out of stock · demo")
-        : (item.available ? "In stock · " + item.quantity + " units reported" : "Out of stock");
-      var contactAction = item.demo
-        ? '<span class="button contact-button demo-contact" aria-label="Demo listing; contact unavailable">Demo only · no contact</span>'
-        : '<a class="button contact-button" href="tel:' + api.escapeHtml(item.pharmacy.phone) + '">Contact pharmacy <span aria-hidden="true">↗</span></a>';
+      var availability = item.available ? "In stock · " + item.quantity + " units reported" : "Out of stock";
+      var contactAction = '<a class="button contact-button" href="tel:' +
+        api.escapeHtml(item.pharmacy.phone) + '">Contact pharmacy <span aria-hidden="true">↗</span></a>';
       return '<article class="medicine-card">' +
         '<div class="medicine-image-wrap"><img src="images/medicines/medicine-pack.svg" alt="' + api.escapeHtml(item.name) + ' pack illustration"></div>' +
         '<div class="medicine-info"><div class="medicine-title-row"><div><h3>' + api.escapeHtml(item.name) + '</h3><p class="medicine-manufacturer">by ' + api.escapeHtml(item.manufacturer) + '</p></div><button class="favorite-button' + (isFavorite ? " is-favorite" : "") + '" type="button" data-favorite-id="' + api.escapeHtml(item.id) + '" aria-label="' + (isFavorite ? "Remove " + api.escapeHtml(item.name) + " from favorites" : "Save " + api.escapeHtml(item.name) + " to favorites") + '" aria-pressed="' + String(isFavorite) + '">' + (isFavorite ? "♥" : "♡") + '</button></div>' +
         '<span class="category-pill">' + api.escapeHtml(item.category) + '</span>' +
-        (item.demo ? '<p class="demo-listing-note"><strong>DEMO DATA</strong> · Example only, not a real pharmacy or verified stock.</p>' : '') +
         '<div class="pharmacy-meta"><div class="meta-item"><strong>' + api.escapeHtml(item.pharmacy.name) + '</strong>' + api.escapeHtml(item.pharmacy.address) + '</div><div class="meta-item"><strong>PIN ' + api.escapeHtml(item.pharmacy.pin) + '</strong><span class="availability-badge' + (item.available ? "" : " unavailable") + '">' + api.escapeHtml(availability) + '</span></div></div></div>' +
-        '<div class="medicine-card-action"><div><p class="price-label">' + (item.demo ? "Example price" : "Pharmacy price") + '</p><span class="price-value">' + api.formatPrice(item.price) + '</span><p class="distance-label">Distance not available</p></div>' + contactAction + '</div>' +
+        '<div class="medicine-card-action"><div><p class="price-label">Pharmacy price</p><span class="price-value">' + api.formatPrice(item.price) + '</span><p class="distance-label">Distance not available</p></div>' + contactAction + '</div>' +
         '</article>';
     }).join("");
     if (items.length) emptyState.hidden = true;

@@ -6,6 +6,13 @@
   var applications = document.getElementById("admin-applications");
   var loginMessage = document.getElementById("admin-login-message");
   var queueMessage = document.getElementById("admin-queue-message");
+  var userTable = document.getElementById("admin-users-table");
+  var userCount = document.getElementById("admin-user-count");
+  var userPageLabel = document.getElementById("admin-user-page");
+  var previousUsersButton = document.getElementById("admin-users-previous");
+  var nextUsersButton = document.getElementById("admin-users-next");
+  var refreshUsersButton = document.getElementById("admin-users-refresh");
+  var currentUsersPage = 1;
 
   initialize();
 
@@ -37,6 +44,16 @@
     } catch (error) {
       show(queueMessage, error.message);
     }
+  });
+
+  previousUsersButton.addEventListener("click", function () {
+    loadUsers(currentUsersPage - 1);
+  });
+  nextUsersButton.addEventListener("click", function () {
+    loadUsers(currentUsersPage + 1);
+  });
+  refreshUsersButton.addEventListener("click", function () {
+    loadUsers(currentUsersPage);
   });
 
   applications.addEventListener("click", async function (event) {
@@ -74,13 +91,39 @@
     clear(queueMessage);
     if (!data.pharmacies.length) {
       applications.innerHTML = '<p class="list-empty">There are no pharmacy applications waiting for review.</p>';
-      return;
+    } else {
+      applications.innerHTML = data.pharmacies.map(function (pharmacy) {
+        return '<article class="admin-application"><div class="admin-application-header"><div><h3>' + api.escapeHtml(pharmacy.name) + '</h3><p>Application from ' + api.escapeHtml(pharmacy.owner) + ' · ' + new Date(pharmacy.createdAt).toLocaleDateString() + '</p></div><span class="approval-badge">Pending review</span></div>' +
+          '<div class="application-details"><span><strong>License / registration</strong>' + api.escapeHtml(pharmacy.licenseNumber) + '</span><span><strong>Contact</strong>' + api.escapeHtml(pharmacy.email) + ' · ' + api.escapeHtml(pharmacy.phone) + '</span><span><strong>Address</strong>' + api.escapeHtml(pharmacy.address) + '</span><span><strong>PIN code</strong>' + api.escapeHtml(pharmacy.pin) + '</span></div>' +
+          '<div class="application-actions"><button class="button button-primary" type="button" data-pharmacy-id="' + api.escapeHtml(pharmacy.id) + '" data-decision="approved">Approve pharmacy</button><button class="button button-danger" type="button" data-pharmacy-id="' + api.escapeHtml(pharmacy.id) + '" data-decision="rejected">Reject</button></div></article>';
+      }).join("");
     }
-    applications.innerHTML = data.pharmacies.map(function (pharmacy) {
-      return '<article class="admin-application"><div class="admin-application-header"><div><h3>' + api.escapeHtml(pharmacy.name) + '</h3><p>Application from ' + api.escapeHtml(pharmacy.owner) + ' · ' + new Date(pharmacy.createdAt).toLocaleDateString() + '</p></div><span class="approval-badge">Pending review</span></div>' +
-        '<div class="application-details"><span><strong>License / registration</strong>' + api.escapeHtml(pharmacy.licenseNumber) + '</span><span><strong>Contact</strong>' + api.escapeHtml(pharmacy.email) + ' · ' + api.escapeHtml(pharmacy.phone) + '</span><span><strong>Address</strong>' + api.escapeHtml(pharmacy.address) + '</span><span><strong>PIN code</strong>' + api.escapeHtml(pharmacy.pin) + '</span></div>' +
-        '<div class="application-actions"><button class="button button-primary" type="button" data-pharmacy-id="' + api.escapeHtml(pharmacy.id) + '" data-decision="approved">Approve pharmacy</button><button class="button button-danger" type="button" data-pharmacy-id="' + api.escapeHtml(pharmacy.id) + '" data-decision="rejected">Reject</button></div></article>';
-    }).join("");
+    await loadUsers(1);
+  }
+
+  async function loadUsers(page) {
+    userTable.innerHTML = '<tr><td class="table-empty" colspan="7">Loading accounts…</td></tr>';
+    previousUsersButton.disabled = true;
+    nextUsersButton.disabled = true;
+    refreshUsersButton.disabled = true;
+    try {
+      var data = await api.request("/api/admin/users?page=" + encodeURIComponent(page));
+      currentUsersPage = data.page;
+      userCount.textContent = data.total + (data.total === 1 ? " account" : " accounts");
+      userPageLabel.textContent = "Page " + data.page + " of " + Math.max(data.pages, 1);
+      previousUsersButton.disabled = data.page <= 1;
+      nextUsersButton.disabled = data.page >= data.pages;
+      refreshUsersButton.disabled = false;
+      userTable.innerHTML = data.users.length ? data.users.map(function (user) {
+        return "<tr><td>" + api.escapeHtml(user.name) + "</td><td>" + api.escapeHtml(user.email) + "</td><td>" + api.escapeHtml(user.phone) + "</td><td>" + api.escapeHtml(user.pin) + "</td><td>" + (user.role === "pharmacy" ? "Pharmacy" : "Medicine seeker") + "</td><td>" + api.escapeHtml(user.pharmacyStatus || "—") + "</td><td>" + api.escapeHtml(new Date(user.createdAt).toLocaleDateString()) + "</td></tr>";
+      }).join("") : '<tr><td class="table-empty" colspan="7">No accounts have registered yet.</td></tr>';
+    } catch (error) {
+      userCount.textContent = "Unavailable";
+      userPageLabel.textContent = "";
+      refreshUsersButton.disabled = false;
+      userTable.innerHTML = '<tr><td class="table-empty" colspan="7">' + api.escapeHtml(error.message) + '</td></tr>';
+      show(queueMessage, error.message);
+    }
   }
 
   function show(element, text) {

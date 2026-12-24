@@ -145,7 +145,8 @@ function publicUser(user) {
     } : null,
     recentSearches: user.recentSearches || [],
     favorites: Array.isArray(user.favorites) ? user.favorites.filter(function (item) {
-      return item && item.name;
+      return item && item.name && !item.isDemo &&
+        !(item.pharmacy && item.pharmacy.pharmacy && item.pharmacy.pharmacy.isDemo);
     }).map(function (item) {
       const pharmacy = item.pharmacy;
       return {
@@ -327,6 +328,7 @@ app.get("/api/medicines", async function (req, res) {
   const pharmacyAccounts = await User.find({
     role: "pharmacy",
     "pharmacy.status": "approved",
+    "pharmacy.isDemo": { $ne: true },
     pin: pinRegion
   }).select("name phone pin pharmacy");
   const pharmacyIds = pharmacyAccounts.map(function (pharmacy) { return pharmacy._id; });
@@ -334,7 +336,8 @@ app.get("/api/medicines", async function (req, res) {
 
   const filter = {
     pharmacy: { $in: pharmacyIds },
-    name: { $regex: escapeRegex(medicine), $options: "i" }
+    name: { $regex: escapeRegex(medicine), $options: "i" },
+    isDemo: { $ne: true }
   };
   if (category) filter.category = category;
   if (availability === "available") filter.quantity = { $gt: 0 };
@@ -353,11 +356,10 @@ app.get("/api/medicines", async function (req, res) {
         price: item.price,
         quantity: item.quantity,
         available: item.quantity > 0,
-        demo: Boolean(item.isDemo || item.pharmacy.pharmacy.isDemo),
         pharmacy: {
           name: item.pharmacy.pharmacy.name,
           address: item.pharmacy.pharmacy.address,
-          phone: item.isDemo || item.pharmacy.pharmacy.isDemo ? "" : item.pharmacy.phone,
+          phone: item.pharmacy.phone,
           pin: item.pharmacy.pin
         }
       };
@@ -386,7 +388,8 @@ app.post("/api/users/me/favorites", requireRole("user"), async function (req, re
     return res.status(400).json({ error: "Choose a valid medicine listing." });
   }
   const item = await InventoryItem.findById(inventoryId).populate("pharmacy", "pharmacy");
-  if (!item || !item.pharmacy || item.pharmacy.pharmacy.status !== "approved") {
+  if (!item || item.isDemo || !item.pharmacy || item.pharmacy.pharmacy.isDemo ||
+      item.pharmacy.pharmacy.status !== "approved") {
     return res.status(404).json({ error: "That medicine listing is no longer available." });
   }
   const alreadySaved = req.user.favorites.some(function (favoriteId) { return favoriteId.equals(item._id); });
@@ -544,6 +547,39 @@ app.get("/api/admin/pharmacies", requireAdmin, async function (req, res) {
         createdAt: user.createdAt
       };
     })
+  });
+});
+
+app.get("/api/admin/users", requireAdmin, async function (req, res) {
+  const page = req.query.page === undefined ? 1 : Number(req.query.page);
+  const limit = req.query.limit === undefined ? 50 : Number(req.query.limit);
+  if (!Number.isInteger(page) || page < 1 || !Number.isInteger(limit) || limit < 1 || limit > 100) {
+    return res.status(400).json({ error: "Choose a valid page and a page size between 1 and 100." });
+  }
+
+  const [users, total] = await Promise.all([
+    User.find({ "pharmacy.isDemo": { $ne: true } })
+      .select("name email phone pin role pharmacy.status createdAt")
+      .sort({ createdAt: -1, _id: -1 }).skip((page - 1) * limit).limit(limit).lean(),
+    User.countDocuments()
+  ]);
+  res.json({
+    users: users.map(function (user) {
+      return {
+        id: user._id.toString(),
+        name: user.name,
+        email: user.email,
+        phone: user.phone,
+        pin: user.pin,
+        role: user.role,
+        pharmacyStatus: user.pharmacy ? user.pharmacy.status : null,
+        createdAt: user.createdAt
+      };
+    }),
+    page: page,
+    limit: limit,
+    total: total,
+    pages: Math.ceil(total / limit)
   });
 });
 

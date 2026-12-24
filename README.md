@@ -10,7 +10,7 @@ Medi Finder has a medicine-seeker experience, a pharmacy inventory dashboard, an
 4. Run `npm install`, then `npm start`.
 5. Open `http://127.0.0.1:3000`.
 
-The administrator review page is at `/admin.html`. Use the administrator credentials from `.env`; verify pharmacy details and license information independently before approving a pharmacy.
+The administrator dashboard is at `/admin.html`. Use the administrator credentials from `.env` to review pharmacy applications and view registered account contact details. User passwords are hashed and are never shown in the dashboard. In MongoDB Compass, connect to `mongodb://127.0.0.1:27017` and open the `medi_finder` database; registered accounts are in `users`, stock in `inventoryitems`, and login sessions in `sessions`.
 
 To populate a local development database with clearly marked example listings, run `npm run seed:demo`, then search for a medicine such as `Paracetamol` with PIN `560001`. Demo records are not real pharmacies, contacts, prices, or stock, and are excluded from the homepage's featured pharmacies. The seed command refuses production mode and non-local MongoDB hosts.
 

@@ -24,12 +24,12 @@
     <section class="container results-layout">
       <div class="results-search-panel">
         <form class="results-search search-form" id="medicine-search" action="medicines.html" method="get">
-          <label><span class="input-label">Medicine name</span><span class="input-wrap"><span aria-hidden="true">⌕</span><input type="search" id="medicine-query" name="medicine" placeholder="e.g. Paracetamol" autocomplete="off" required></span></label>
+          <label><span class="input-label">Medicine name</span><span class="input-wrap"><span aria-hidden="true">⌕</span><input type="search" id="medicine-query" name="medicine" placeholder="Search medicine name" autocomplete="off" required></span></label>
           <label><span class="input-label">Your PIN code</span><span class="input-wrap"><span aria-hidden="true">⌖</span><input type="text" id="pin-query" name="pin" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="6-digit PIN" required></span></label>
           <button class="button button-primary" type="submit">Search <span aria-hidden="true">→</span></button>
         </form>
       </div>
-      <div class="inventory-notice"><span class="notice-symbol">i</span><p><strong>Pharmacy-submitted information:</strong> listings are provided by approved pharmacy accounts. Demo records are examples only, not real stores or verified stock. Stock and prices may change; please contact a real pharmacy before relying on a listing.</p></div>
+      <div class="inventory-notice"><span class="notice-symbol">i</span><p><strong>Pharmacy-submitted information:</strong> listings are provided by approved pharmacy accounts. Stock and prices may change; please contact the pharmacy before relying on a listing.</p></div>
       <div class="results-heading"><div><p class="eyebrow eyebrow-dark">Your search</p><h2 id="results-title">Explore pharmacy listings</h2></div><span class="result-count" id="result-count">Search to see results</span></div>
       <div class="results-layout-inner">
         <aside class="filter-panel" aria-label="Filter results">
@@ -41,7 +41,7 @@
           <div class="filter-range-heading"><label class="filter-label" for="price-filter">Maximum price</label><output id="price-output" for="price-filter">₹1,000</output></div>
           <input class="range-control" id="price-filter" type="range" min="0" max="1000" step="10" value="1000">
           <div class="range-labels"><span>₹0</span><span>₹1,000+</span></div>
-          <div class="filter-footnote"><span aria-hidden="true">✦</span><p>Listings come from approved pharmacies in the same 3-digit PIN region. Exact distance isn’t available.</p></div>
+          <div class="filter-footnote"><span aria-hidden="true">✦</span><p>Listings come from approved pharmacies in the same 6-digit PIN region. Exact distance isn’t available.</p></div>
         </aside>
         <section class="results-list" aria-live="polite" aria-label="Medicine search results">
           <div id="medicine-results" class="medicine-results"></div>
