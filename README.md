@@ -1,692 +1,151 @@
-#  MediFinder — Medicine Availability Finder
+# MediFinder
 
-> A web-based platform designed to help users quickly find medicines and locate nearby pharmacies where the required medicine is available.
+MediFinder is a medicine-discovery and pharmacy-inventory web application. It helps users find medicine listings by PIN code and gives pharmacy accounts tools to manage their inventory. The application includes account authentication, pharmacy approval workflows, and an administrator review page.
 
-##  Overview
+## Features
 
-**MediFinder** is a web-based Medicine Availability Finder developed to solve the common problem of locating medicines across different pharmacies.
+- Medicine search by name and PIN code
+- Medicine-seeker, pharmacy, and administrator accounts
+- Pharmacy inventory management
+- Pharmacy stock and activity tracking
+- MongoDB-backed user profiles, searches, and favorites
+- Pharmacy approval queue for administrators
+- Password hashing and HTTP-only, MongoDB-backed sessions
+- Responsive HTML, CSS, and JavaScript interface
 
-Users can search for a required medicine and check its availability at registered pharmacies. The system provides relevant pharmacy information, making it easier for users to locate medicines without visiting or calling multiple pharmacies.
+## Technology Stack
 
-The project aims to make medicine searching **faster, easier, and more convenient** through a centralized digital platform.
+- **Frontend:** HTML, CSS, JavaScript
+- **Backend:** Node.js, Express
+- **Database:** MongoDB with Mongoose
+- **Authentication:** bcryptjs and express-session
+- **Session Storage:** connect-mongo
+- **Security:** helmet and express-rate-limit
 
-## Problem Statement
+## Project Structure
 
-Finding required medicines in nearby pharmacies can be time-consuming and inconvenient, especially when the medicine is urgently needed.
-
-MediFinder provides a centralized platform that helps users search for medicines and identify pharmacies where the required medicine is available.
-
-##  Objectives
-
-* To provide a simple platform for searching medicines.
-* To help users find pharmacies with available medicines.
-* To reduce the time spent visiting multiple pharmacies.
-* To provide important pharmacy and medicine information.
-* To maintain medicine availability records efficiently.
-* To provide an easy-to-use and user-friendly interface.
-
----
-
-## Key Features
-
-###  User Features
-
-*  Search medicines by name.
-*  View medicine availability.
-*  Find pharmacies where the medicine is available.
-*  View pharmacy location/details.
-*  Access pharmacy contact information.
-*  View relevant medicine information.
-*  Simple and responsive user interface.
-
-###  Admin Features
-
-* Add new medicines.
-* Update medicine information.
-* Manage pharmacy records.
-* Update medicine availability.
-* Remove outdated records.
-* Manage the overall system data.
-
----
-
-##  How It Works
-
-
-User
-  ↓
-Search for Medicine
-  ↓
-System checks Medicine Records
-  ↓
-Find Available Pharmacies
-  ↓
-Display Pharmacy Details
-  ↓
-User contacts/visits the selected Pharmacy
-
----
-
-##  Technology Stack
-
-### Frontend
-
-* HTML5
-* CSS3
-* JavaScript
-
-### Backend
-
-* Node.js
-* Express.js
-
-### Database
-
-* MySQL
-
-### Tools & Technologies
-
-* Git
-* GitHub
-* VS Code
-* Postman
-* Figma
----
-
-## System Architecture
-
-             ┌─────────────────┐
-             │      User       │
-             └────────┬────────┘
-                      │
-                      ▼
-             ┌─────────────────┐
-             │    Frontend     │
-             │ HTML/CSS/JS     │
-             └────────┬────────┘
-                      │
-                      ▼
-             ┌─────────────────┐
-             │     Backend     │
-             │ Node.js/Express │
-             └────────┬────────┘
-                      │
-                      ▼
-             ┌─────────────────┐
-             │     MySQL       │
-             │    Database     │
-             └─────────────────┘
-
-
-
-##  Project Structure
-
-
-Medicine-Availability-Finder/
-│
-├── frontend/
-│   ├── index.html
-│   ├── login.html
-│   ├── register.html
-│   ├── search.html
-│   ├── pharmacy.html
+```text
+MediFinder/
+├── Medi Finder/
 │   ├── css/
-│   │   └── style.css
-│   └── js/
-│       └── script.js
-│
-├── backend/
+│   ├── images/
+│   ├── js/
+│   ├── scripts/
+│   ├── index.html
+│   ├── medicines.html
+│   ├── pharmacy.html
+│   ├── admin.html
+│   ├── login.html
+│   ├── signup.html
+│   ├── profile.html
 │   ├── server.js
-│   ├── routes/
-│   ├── controllers/
-│   └── models/
-│
-├── database/
-│   └── database.sql
-│
-├── README.md
-└── package.json
-
----
-
-##  Database
-
-The system uses **MySQL** to store and manage application data.
-
-Possible database entities include:
-
-### Medicine
-
-| Field         | Description                |
-| ------------- | -------------------------- |
-| Medicine ID   | Unique medicine identifier |
-| Medicine Name | Name of the medicine       |
-| Category      | Medicine category          |
-| Price         | Medicine price             |
-| Description   | Basic medicine information |
-
-### Pharmacy
-
-| Field         | Description                |
-| ------------- | -------------------------- |
-| Pharmacy ID   | Unique pharmacy identifier |
-| Pharmacy Name | Name of pharmacy           |
-| Address       | Pharmacy address           |
-| Contact       | Contact number             |
-| Location      | Pharmacy location          |
-
-### Availability
-
-| Field           | Description              |
-| --------------- | ------------------------ |
-| Availability ID | Unique record identifier |
-| Medicine ID     | Associated medicine      |
-| Pharmacy ID     | Associated pharmacy      |
-| Quantity        | Available stock          |
-| Status          | Available/Unavailable    |
-
----
-
-##  Installation & Setup
-
-### 1. Clone the Repository
-
-```bash
-https://github.com/VaibhaviBajpai25/Medicine-Availability-Finder
+│   ├── package.json
+│   └── .env.example
+├── project.html
+├── project.css
+└── README.md
 ```
 
-### 2. Navigate to the Project Directory
+## Local Setup
+
+### 1. Clone the repository
 
 ```bash
-cd Medicine-Availability-Finder
+git clone https://github.com/UttamKumar889/MediFinder.git
+cd MediFinder/"Medi Finder"
 ```
 
-### 3. Install Dependencies
+### 2. Install dependencies
 
 ```bash
 npm install
 ```
 
-### 4. Configure MySQL
+### 3. Configure the environment
 
-Create a MySQL database and import the provided SQL file:
-
-```text
-database/database.sql
-```
-
-Update the database credentials in the backend configuration according to your local MySQL setup.
-
-### 5. Start the Server
+Copy `.env.example` to `.env`:
 
 ```bash
-node server.js
+cp .env.example .env
 ```
 
-or, if a start script is configured:
+Set a strong, unique value for `SESSION_SECRET` and private administrator credentials:
 
-```bash
-npm start
+```env
+PORT=3000
+MONGODB_URI=mongodb://127.0.0.1:27017/medi_finder
+SESSION_SECRET=replace-with-a-long-random-secret
+ADMIN_EMAIL=admin@example.com
+ADMIN_PASSWORD=replace-with-a-secure-password
 ```
 
-### 6. Open the Application
+Make sure MongoDB is running locally before starting the application.
 
-Open the frontend in your browser or access the backend server through the configured local URL.
-
----
-
-##  Example Use Case
-
-**Scenario:**
-A user needs a particular medicine but does not know which nearby pharmacy has it.
-
-**Using MediFinder:**
-
-1. User opens MediFinder.
-2. Searches for the required medicine.
-3. The system checks available medicine records.
-4. Matching pharmacies are displayed.
-5. User views pharmacy details.
-6. User contacts or visits the selected pharmacy.
-
----
-
-##  Security Considerations
-
-The system can implement basic security measures such as:
-
-* User authentication.
-* Admin authentication.
-* Password protection.
-* Input validation.
-* Secure database queries.
-* Role-based access control.
-* Protection against unauthorized data modification.
-
----
-
-##  Future Enhancements
-
-The project can be further enhanced with:
-
-*  GPS-based nearby pharmacy detection.
-*  Google Maps/OpenStreetMap integration.
-*  Medicine availability notifications.
-*  Mobile application support.
-*  AI-powered medicine search assistance.
-*  Pharmacy inventory management.
-*  Price comparison between pharmacies.
-*  Real-time stock updates.
-*  Pharmacy ratings and reviews.
-*  Online medicine ordering integration.
-
----
-
-## 🎓 Project Scope
-
-MediFinder can be useful for:
-
-* Patients and their family members.
-* Local pharmacies.
-* Healthcare-related organizations.
-* Medical stores managing inventory.
-* Users looking for medicines in unfamiliar locations.
-
-The system focuses on **medicine availability and pharmacy information** and does not replace professional medical consultation or prescriptions.
-
-**Project Name:** Medicine Availability Finder (MediFinder)
-
-**Developed By:**
-
-* Vaibhavi Bajpai
-
-**Institute:**
-KIET Deemed to be University
-
-##  Project Status
-
- **Project Status:** In Development
-
-The project is currently being developed and may receive additional features and improvements.
-
-##  Contributing
-
-Contributions are welcome.
-
-To contribute:
-
-1. Fork the repository.
-2. Create a new branch.
-
-```bash
-git checkout -b feature-name
-```
-
-3. Make your changes.
-4. Commit your changes.
-
-```bash
-git commit -m "Add new feature"
-```
-
-5. Push the branch.
-
-```bash
-git push origin feature-name
-```
-
-6. Create a Pull Request.
-
----
-
-##  License
-
-This project is developed for **educational and academic purposes**.
-
----
-#  MediFinder — Medicine Availability Finder
-
-> A web-based platform designed to help users quickly find medicines and locate nearby pharmacies where the required medicine is available.
-
-##  Overview
-
-**MediFinder** is a web-based Medicine Availability Finder developed to solve the common problem of locating medicines across different pharmacies.
-
-Users can search for a required medicine and check its availability at registered pharmacies. The system provides relevant pharmacy information, making it easier for users to locate medicines without visiting or calling multiple pharmacies.
-
-The project aims to make medicine searching **faster, easier, and more convenient** through a centralized digital platform.
-
-## Problem Statement
-
-Finding required medicines in nearby pharmacies can be time-consuming and inconvenient, especially when the medicine is urgently needed.
-
-MediFinder provides a centralized platform that helps users search for medicines and identify pharmacies where the required medicine is available.
-
-##  Objectives
-
-* To provide a simple platform for searching medicines.
-* To help users find pharmacies with available medicines.
-* To reduce the time spent visiting multiple pharmacies.
-* To provide important pharmacy and medicine information.
-* To maintain medicine availability records efficiently.
-* To provide an easy-to-use and user-friendly interface.
-
----
-
-## Key Features
-
-###  User Features
-
-*  Search medicines by name.
-*  View medicine availability.
-*  Find pharmacies where the medicine is available.
-*  View pharmacy location/details.
-*  Access pharmacy contact information.
-*  View relevant medicine information.
-*  Simple and responsive user interface.
-
-###  Admin Features
-
-* Add new medicines.
-* Update medicine information.
-* Manage pharmacy records.
-* Update medicine availability.
-* Remove outdated records.
-* Manage the overall system data.
-
----
-
-##  How It Works
-
-
-User
-  ↓
-Search for Medicine
-  ↓
-System checks Medicine Records
-  ↓
-Find Available Pharmacies
-  ↓
-Display Pharmacy Details
-  ↓
-User contacts/visits the selected Pharmacy
-
----
-
-##  Technology Stack
-
-### Frontend
-
-* HTML5
-* CSS3
-* JavaScript
-
-### Backend
-
-* Node.js
-* Express.js
-
-### Database
-
-* MySQL
-
-### Tools & Technologies
-
-* Git
-* GitHub
-* VS Code
-* Postman
-* Figma
----
-
-## System Architecture
-
-             ┌─────────────────┐
-             │      User       │
-             └────────┬────────┘
-                      │
-                      ▼
-             ┌─────────────────┐
-             │    Frontend     │
-             │ HTML/CSS/JS     │
-             └────────┬────────┘
-                      │
-                      ▼
-             ┌─────────────────┐
-             │     Backend     │
-             │ Node.js/Express │
-             └────────┬────────┘
-                      │
-                      ▼
-             ┌─────────────────┐
-             │     MySQL       │
-             │    Database     │
-             └─────────────────┘
-
-
-
-##  Project Structure
-
-
-Medicine-Availability-Finder/
-│
-├── frontend/
-│   ├── index.html
-│   ├── login.html
-│   ├── register.html
-│   ├── search.html
-│   ├── pharmacy.html
-│   ├── css/
-│   │   └── style.css
-│   └── js/
-│       └── script.js
-│
-├── backend/
-│   ├── server.js
-│   ├── routes/
-│   ├── controllers/
-│   └── models/
-│
-├── database/
-│   └── database.sql
-│
-├── README.md
-└── package.json
-
----
-
-##  Database
-
-The system uses **MySQL** to store and manage application data.
-
-Possible database entities include:
-
-### Medicine
-
-| Field         | Description                |
-| ------------- | -------------------------- |
-| Medicine ID   | Unique medicine identifier |
-| Medicine Name | Name of the medicine       |
-| Category      | Medicine category          |
-| Price         | Medicine price             |
-| Description   | Basic medicine information |
-
-### Pharmacy
-
-| Field         | Description                |
-| ------------- | -------------------------- |
-| Pharmacy ID   | Unique pharmacy identifier |
-| Pharmacy Name | Name of pharmacy           |
-| Address       | Pharmacy address           |
-| Contact       | Contact number             |
-| Location      | Pharmacy location          |
-
-### Availability
-
-| Field           | Description              |
-| --------------- | ------------------------ |
-| Availability ID | Unique record identifier |
-| Medicine ID     | Associated medicine      |
-| Pharmacy ID     | Associated pharmacy      |
-| Quantity        | Available stock          |
-| Status          | Available/Unavailable    |
-
----
-
-##  Installation & Setup
-
-### 1. Clone the Repository
-
-```bash
-https://github.com/VaibhaviBajpai25/Medicine-Availability-Finder
-```
-
-### 2. Navigate to the Project Directory
-
-```bash
-cd Medicine-Availability-Finder
-```
-
-### 3. Install Dependencies
-
-```bash
-npm install
-```
-
-### 4. Configure MySQL
-
-Create a MySQL database and import the provided SQL file:
-
-```text
-database/database.sql
-```
-
-Update the database credentials in the backend configuration according to your local MySQL setup.
-
-### 5. Start the Server
-
-```bash
-node server.js
-```
-
-or, if a start script is configured:
+### 4. Start the server
 
 ```bash
 npm start
 ```
 
-### 6. Open the Application
+Open `http://127.0.0.1:3000` in a browser.
 
-Open the frontend in your browser or access the backend server through the configured local URL.
+For automatic server restarts during development:
 
----
+```bash
+npm run dev
+```
 
-##  Example Use Case
+## Demo Data
 
-**Scenario:**
-A user needs a particular medicine but does not know which nearby pharmacy has it.
+To add clearly marked demo listings to a local database:
 
-**Using MediFinder:**
+```bash
+npm run seed:demo
+```
 
-1. User opens MediFinder.
-2. Searches for the required medicine.
-3. The system checks available medicine records.
-4. Matching pharmacies are displayed.
-5. User views pharmacy details.
-6. User contacts or visits the selected pharmacy.
+The demo seed includes Paracetamol listings for PIN code `560001`. Demo records are not real pharmacies, contacts, prices, or stock levels.
 
----
+The seed command refuses production mode and non-local MongoDB hosts.
 
-##  Security Considerations
+## Accounts and Search Behavior
 
-The system can implement basic security measures such as:
+- Medicine-seeker accounts can search medicines and save favorites.
+- Pharmacy accounts can prepare and update inventory.
+- New pharmacy accounts begin with `pending` status.
+- An administrator must approve pending pharmacies before their inventory appears in public search.
+- Public search groups pharmacies by the first three digits of the entered PIN code.
+- The application does not provide exact travel distance or real-time stock guarantees.
 
-* User authentication.
-* Admin authentication.
-* Password protection.
-* Input validation.
-* Secure database queries.
-* Role-based access control.
-* Protection against unauthorized data modification.
+The administrator review page is available at `/admin.html`. Pharmacy submissions and license details should be verified independently before approval.
 
----
+## Important Notes
 
-##  Future Enhancements
+Pharmacy-submitted prices and stock levels are not independently verified. Users should contact the pharmacy directly before relying on a listing. MediFinder does not process orders and does not replace professional medical advice.
 
-The project can be further enhanced with:
+## Production Notes
 
-*  GPS-based nearby pharmacy detection.
-*  Google Maps/OpenStreetMap integration.
-*  Medicine availability notifications.
-*  Mobile application support.
-*  AI-powered medicine search assistance.
-*  Pharmacy inventory management.
-*  Price comparison between pharmacies.
-*  Real-time stock updates.
-*  Pharmacy ratings and reviews.
-*  Online medicine ordering integration.
+Before deploying:
 
----
+- Set `NODE_ENV=production`.
+- Use HTTPS.
+- Replace all example administrator credentials.
+- Use a strong, unique session secret.
+- Use restricted MongoDB credentials.
+- Configure a real email-verification and password-recovery service.
+- Restrict access to the administrator review workflow.
 
-## 🎓 Project Scope
-
-MediFinder can be useful for:
-
-* Patients and their family members.
-* Local pharmacies.
-* Healthcare-related organizations.
-* Medical stores managing inventory.
-* Users looking for medicines in unfamiliar locations.
-
-The system focuses on **medicine availability and pharmacy information** and does not replace professional medical consultation or prescriptions.
-
-**Project Name:** Medicine Availability Finder (MediFinder)
-
-**Developed By:**
-
-* Vaibhavi Bajpai
-
-**Institute:**
-KIET Deemed to be University
-
-##  Project Status
-
- **Project Status:** In Development
-
-The project is currently being developed and may receive additional features and improvements.
-
-##  Contributing
-
-Contributions are welcome.
-
-To contribute:
+## Contributing
 
 1. Fork the repository.
-2. Create a new branch.
+2. Create a feature branch.
+3. Make and test your changes.
+4. Commit the changes.
+5. Open a pull request.
 
 ```bash
-git checkout -b feature-name
+git checkout -b feature/your-feature
 ```
 
-3. Make your changes.
-4. Commit your changes.
+## License
 
-```bash
-git commit -m "Add new feature"
-```
-
-5. Push the branch.
-
-```bash
-git push origin feature-name
-```
-
-6. Create a Pull Request.
-
----
-
-##  License
-
-This project is developed for **educational and academic purposes**.
-
----
+This project is intended for educational purposes. No license is currently specified.
